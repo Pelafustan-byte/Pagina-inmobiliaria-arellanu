@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arellano Propiedades</title>
+<meta name="claude:search" content="Sitio web de un corredor de propiedades con casas, sitios, parcelas, departamentos y locales en venta y arriendo. Se buscan y filtran propiedades por tipo, comuna, precio y dormitorios, y cada una abre una ficha con galería, datos, mapa y contacto por WhatsApp. Diseño de portada costera en verde mar con acentos coral, al estilo de un portal inmobiliario.">
+<meta name="description" content="Casas, sitios y parcelas en venta y arriendo en Constitución y la Región del Maule.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<header>
+  <div class="cont">
+    <a class="logo" href="#inicio" aria-label="Inicio">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0f4c55"/><path d="M8 21 20 10l12 11" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 19v11h16V19" stroke="#fff" stroke-width="3.2" fill="none" stroke-linejoin="round"/><path d="M6 33c5-3 9-3 14 0s9 3 14 0" stroke="#ff7a5c" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+      <span class="js-nombre">Arellano Propiedades</span>
+    </a>
+    <nav>
+      <a href="#propiedades">Propiedades</a>
+      <a href="#vender">Vender o arrendar</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="btn wa js-wa" href="#contacto">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg>
+      WhatsApp
+    </a>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="portada">
+    <div class="cont">
+      <div>
+        <h1>Casas, sitios y parcelas en Constitución y el Maule</h1>
+        <p class="lead js-lema">Corredor de propiedades en Constitución y la Región del Maule</p>
+        <form class="buscador" id="buscador">
+          <label for="b-op">Quiero
+            <select id="b-op"><option value="">Comprar o arrendar</option><option value="venta">Comprar</option><option value="arriendo">Arrendar</option></select>
+          </label>
+          <label for="b-tipo">Tipo
+            <select id="b-tipo"><option value="">Todos</option></select>
+          </label>
+          <label for="b-comuna">Comuna
+            <select id="b-comuna"><option value="">Todas</option></select>
+          </label>
+          <label for="b-texto">Palabra clave
+            <input id="b-texto" type="search" placeholder="vista al mar, quincho…">
+          </label>
+          <button class="btn" type="submit">Buscar propiedades</button>
+        </form>
+        <div class="cifras" id="cifras"></div>
+      </div>
+      <div class="paisaje" aria-hidden="true">
+        <svg viewBox="0 0 720 520" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="h-cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6b48a"/><stop offset=".65" stop-color="#fde3c8"/></linearGradient>
+            <linearGradient id="h-mar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8ea2"/><stop offset="1" stop-color="#1f5f6d"/></linearGradient>
+            <linearGradient id="h-rio" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5ea7b8"/><stop offset="1" stop-color="#3f8ea2"/></linearGradient>
+          </defs>
+          <rect width="720" height="520" fill="url(#h-cielo)"/>
+          <circle cx="250" cy="250" r="62" fill="#fff1d6"/>
+          <rect y="262" width="720" height="258" fill="url(#h-mar)"/>
+          <path d="M0 290 H720 M40 322 H340 M120 352 H300" stroke="#d6eef2" stroke-width="2" opacity=".45"/>
+          <!-- roca en el mar -->
+          <path d="M150 300 C150 230 170 198 196 196 C222 194 236 236 240 300 Z" fill="#5b4a42"/>
+          <path d="M196 196 C222 194 236 236 240 300 H214 C212 250 206 214 196 196Z" fill="#000" opacity=".2"/>
+          <path d="M136 304 C170 296 220 296 256 304" stroke="#e8f6f8" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <!-- cerros lejanos -->
+          <path d="M330 268 C400 200 460 180 540 196 C610 210 660 184 720 172 V300 H330Z" fill="#a7b98f" opacity=".8"/>
+          <!-- río -->
+          <path d="M720 330 C620 320 560 336 480 332 C430 330 390 316 340 318 V346 C400 344 440 360 500 360 C580 360 650 352 720 360Z" fill="url(#h-rio)"/>
+          <!-- cerro con casas -->
+          <path d="M380 520 C390 420 450 330 560 300 C640 280 700 290 720 296 V520Z" fill="#6f9a5e"/>
+          <path d="M560 300 C640 280 700 290 720 296 V520 H640 C640 420 610 340 560 300Z" fill="#000" opacity=".1"/>
+          <g>
+            <rect x="470" y="372" width="54" height="40" fill="#f3e6d3"/><path d="M462 374 L497 350 L532 374Z" fill="#c4553a"/><rect x="483" y="384" width="14" height="12" fill="#3d6f86"/><rect x="503" y="394" width="12" height="18" fill="#7a4a2e"/>
+            <rect x="560" y="344" width="60" height="44" fill="#fbf5ec"/><path d="M552 346 L590 320 L628 346Z" fill="#8d3a2b"/><rect x="572" y="356" width="14" height="12" fill="#3d6f86"/><rect x="596" y="356" width="14" height="12" fill="#3d6f86"/>
+            <rect x="640" y="372" width="48" height="36" fill="#efe2cf"/><path d="M632 374 L664 352 L696 374Z" fill="#b5452f"/><rect x="652" y="382" width="12" height="11" fill="#3d6f86"/>
+            <rect x="520" y="430" width="58" height="42" fill="#f6ede1"/><path d="M512 432 L549 406 L586 432Z" fill="#a8432d"/><rect x="532" y="442" width="14" height="12" fill="#3d6f86"/><rect x="556" y="448" width="12" height="24" fill="#7a4a2e"/>
+          </g>
+          <g fill="#3f7a40"><circle cx="440" cy="430" r="22"/><circle cx="630" cy="440" r="26"/><circle cx="700" cy="420" r="18"/></g>
+          <!-- costa y letrero -->
+          <path d="M0 520 C80 470 200 456 330 470 C380 476 400 500 410 520Z" fill="#e8d4b3"/>
+          <rect x="250" y="418" width="6" height="66" fill="#6b4a32"/>
+          <rect x="196" y="404" width="114" height="44" rx="4" fill="#fffaf0"/>
+          <rect x="196" y="404" width="114" height="10" rx="3" fill="#d9482c"/>
+          <text x="253" y="438" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="700" font-size="16" fill="#0f4c55">SE VENDE</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="propiedades">
+    <div class="cont">
+      <div class="cabeza">
+        <div>
+          <h2>Propiedades disponibles</h2>
+          <p class="aviso js-aviso-ejemplos">Las propiedades que ves son ejemplos para mostrar el diseño; se reemplazan por las reales.</p>
+        </div>
+        <label for="f-orden" class="aviso">Ordenar
+          <select id="f-orden" class="chip">
+            <option value="recientes">Más recientes</option>
+            <option value="precio-asc">Menor precio</option>
+            <option value="precio-desc">Mayor precio</option>
+            <option value="m2">Mayor superficie</option>
+          </select>
+        </label>
+      </div>
+      <div class="chips" id="chips-tipo" role="group" aria-label="Tipo de propiedad"></div>
+      <div class="filtros">
+        <label for="f-op">Operación
+          <select id="f-op"><option value="">Venta y arriendo</option><option value="venta">Venta</option><option value="arriendo">Arriendo</option></select>
+        </label>
+        <label for="f-comuna">Comuna
+          <select id="f-comuna"><option value="">Todas</option></select>
+        </label>
+        <label for="f-max">Precio máximo
+          <input id="f-max" type="number" inputmode="numeric" min="0" placeholder="Sin límite">
+        </label>
+        <label for="f-moneda">En
+          <select id="f-moneda"><option value="UF">UF</option><option value="CLP">Pesos</option></select>
+        </label>
+        <label for="f-dorm">Dormitorios
+          <select id="f-dorm"><option value="0">Cualquiera</option><option value="1">1 o más</option><option value="2">2 o más</option><option value="3">3 o más</option><option value="4">4 o más</option></select>
+        </label>
+        <div class="fila">
+          <button class="chip" id="f-fav" type="button" aria-pressed="false">Mis favoritas</button>
+          <button class="chip" id="f-limpiar" type="button">Limpiar</button>
+        </div>
+      </div>
+      <p class="aviso" id="conteo" aria-live="polite"></p>
+      <div class="grilla" id="grilla"></div>
+    </div>
+  </section>
+
+  <section class="band vender" id="vender">
+    <div class="cont">
+      <div>
+        <h2>¿Quiere vender o arrendar su propiedad?</h2>
+        <p>Nos encargamos de todo el proceso, desde la primera visita hasta la firma.</p>
+        <ol class="pasos">
+          <li><b class="n">1</b><div><h3>Visita y tasación</h3><p>Conocemos la propiedad y acordamos un precio realista para la zona.</p></div></li>
+          <li><b class="n">2</b><div><h3>Fotos y publicación</h3><p>Preparamos la ficha con fotos y la publicamos en este sitio y en portales.</p></div></li>
+          <li><b class="n">3</b><div><h3>Visitas con interesados</h3><p>Coordinamos y acompañamos cada visita.</p></div></li>
+          <li><b class="n">4</b><div><h3>Cierre y papeles</h3><p>Acompañamos la promesa, la escritura o el contrato de arriendo.</p></div></li>
+        </ol>
+      </div>
+      <form class="forma" id="form-vender">
+        <h3>Cuéntenos de su propiedad</h3>
+        <label for="v-nombre">Su nombre<input id="v-nombre" required autocomplete="name"></label>
+        <label for="v-fono">Teléfono<input id="v-fono" type="tel" required autocomplete="tel"></label>
+        <label for="v-tipo">Tipo de propiedad<select id="v-tipo"></select></label>
+        <label for="v-op">Quiere<select id="v-op"><option value="vender">Vender</option><option value="arrendar">Arrendar</option></select></label>
+        <label for="v-comuna">Comuna o sector<input id="v-comuna"></label>
+        <label for="v-msg">Comentarios<textarea id="v-msg" rows="3"></textarea></label>
+        <button class="btn" type="submit">Preparar mensaje</button>
+        <div class="resultado" id="v-res" hidden></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="band nosotros" id="contacto">
+    <div class="cont">
+      <div>
+        <h2>Atención directa, con quien conoce la zona</h2>
+        <p class="js-presentacion"></p>
+      </div>
+      <div class="contacto">
+        <h3 class="js-corredor"></h3>
+        <dl>
+          <div><dt>WhatsApp</dt><dd class="js-dato" data-k="whatsapp"></dd></div>
+          <div><dt>Teléfono</dt><dd class="js-dato" data-k="telefono"></dd></div>
+          <div><dt>Correo</dt><dd class="js-dato" data-k="email"></dd></div>
+          <div><dt>Dónde</dt><dd class="js-dato" data-k="direccion"></dd></div>
+          <div><dt>Horario</dt><dd class="js-dato" data-k="horario"></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="cont">
+    <span>© <span id="anio"></span> <span class="js-nombre">Arellano Propiedades</span></span>
+    <span>Sitio hecho por <a href="https://www.solvea.cl">Solvea</a></span>
+  </div>
+</footer>
+
+<div id="ficha" role="dialog" aria-modal="true" aria-labelledby="ficha-titulo"></div>
+
+<script src="js/config.js"></script>
+<script src="js/propiedades.js"></script>
+<script src="js/ilustraciones.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

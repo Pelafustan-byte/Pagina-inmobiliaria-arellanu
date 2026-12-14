@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Editor de propiedades</title>
+<meta name="claude:search" content="Editor para agregar, cambiar y quitar propiedades de un sitio inmobiliario. Se llena un formulario por propiedad y al final se copia o descarga el archivo de datos listo para reemplazar en el sitio. Formulario sencillo en verde mar con lista de fichas al lado.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilos.css">
+<style>
+.ed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px;align-items:start}
+@media(max-width:900px){.ed{grid-template-columns:minmax(0,1fr)}}
+.lista{display:grid;gap:8px}
+.item{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px;border:1px solid var(--linea);border-radius:12px;background:var(--tarjeta)}
+.item.activo{border-color:var(--coral);box-shadow:0 0 0 2px var(--coral)}
+.item .mini{width:64px;aspect-ratio:4/3;border-radius:8px;overflow:hidden}
+.item .mini svg,.item .mini img{width:100%;height:100%;object-fit:cover}
+.item b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item small{color:var(--suave)}
+.item button{min-height:44px}
+.campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.campos .ancho{grid-column:1/-1}
+.acciones{display:flex;flex-wrap:wrap;gap:10px}
+textarea.salida{width:100%;min-height:220px;font:13px/1.4 ui-monospace,monospace;border:1px solid var(--linea);border-radius:12px;padding:12px;background:var(--panel);color:var(--ink)}
+.ayuda{background:var(--panel);border-radius:16px;padding:18px 20px}
+.ayuda ol{margin:6px 0 0;padding-left:20px}
+</style>
+</head>
+<body>
+<header><div class="cont"><a class="logo" href="index.html">Editor de propiedades</a><nav><a href="index.html">Ver el sitio</a></nav></div></header>
+<main class="band"><div class="cont">
+  <div class="ayuda">
+    <h2 style="font-size:28px">Cómo publicar cambios</h2>
+    <ol>
+      <li>Agregue o edite las propiedades aquí. Lo que haga queda guardado en este navegador hasta que lo publique.</li>
+      <li>Al terminar, toque <b>Descargar archivo</b> (o <b>Copiar</b>) para obtener el nuevo <code>propiedades.js</code>.</li>
+      <li>Reemplace <code>js/propiedades.js</code> en el repositorio de GitHub. Las fotos van en la carpeta <code>fotos/</code>. El sitio se actualiza solo en uno o dos minutos.</li>
+    </ol>
+  </div>
+
+  <div class="ed" style="margin-top:24px">
+    <section>
+      <div class="cabeza"><h2 style="font-size:26px;margin:0">Propiedades</h2><button class="btn" type="button" id="nueva">Nueva propiedad</button></div>
+      <div class="lista" id="lista"></div>
+      <p class="aviso" style="margin-top:12px"><button class="btn sec" type="button" id="restaurar">Descartar cambios y volver al archivo publicado</button></p>
+    </section>
+
+    <section>
+      <form class="forma" id="forma">
+        <h3 id="forma-titulo">Editar propiedad</h3>
+        <div class="campos">
+          <label class="ancho" for="c-titulo">Título<input id="c-titulo" required></label>
+          <label for="c-id">Código (sin espacios)<input id="c-id" required pattern="[a-z0-9\-]+" title="Solo minúsculas, números y guiones"></label>
+          <label for="c-tipo">Tipo<select id="c-tipo"></select></label>
+          <label for="c-operacion">Operación<select id="c-operacion"><option value="venta">Venta</option><option value="arriendo">Arriendo</option></select></label>
+          <label for="c-estado">Estado<select id="c-estado"><option value="disponible">Disponible</option><option value="reservada">Reservada</option><option value="vendida">Vendida</option><option value="arrendada">Arrendada</option></select></label>
+          <label for="c-comuna">Comuna<input id="c-comuna" required></label>
+          <label for="c-sector">Sector<input id="c-sector"></label>
+          <label for="c-precio">Precio (sin puntos)<input id="c-precio" type="number" min="0" inputmode="numeric" required></label>
+          <label for="c-moneda">Moneda<select id="c-moneda"><option value="UF">UF</option><option value="CLP">Pesos</option></select></label>
+          <label for="c-m2Terreno">m² terreno<input id="c-m2Terreno" type="number" min="0"></label>
+          <label for="c-m2Construidos">m² construidos<input id="c-m2Construidos" type="number" min="0"></label>
+          <label for="c-dormitorios">Dormitorios<input id="c-dormitorios" type="number" min="0"></label>
+          <label for="c-banos">Baños<input id="c-banos" type="number" min="0"></label>
+          <label for="c-estacionamientos">Estacionamientos<input id="c-estacionamientos" type="number" min="0"></label>
+          <label for="c-fecha">Fecha de publicación<input id="c-fecha" type="date"></label>
+          <label for="c-destacada" style="display:flex;align-items:center;gap:8px;min-height:44px"><input id="c-destacada" type="checkbox" style="min-height:auto;width:22px;height:22px"> Destacada</label>
+          <label class="ancho" for="c-descripcion">Descripción<textarea id="c-descripcion" rows="4"></textarea></label>
+          <label class="ancho" for="c-caracteristicas">Características (una por línea)<textarea id="c-caracteristicas" rows="4"></textarea></label>
+          <label class="ancho" for="c-fotos">Fotos (una ruta por línea, ej: fotos/casa-01/1.jpg)<textarea id="c-fotos" rows="3"></textarea></label>
+          <label class="ancho" for="c-mapa">Texto para el mapa<input id="c-mapa" placeholder="Constitución, Maule"></label>
+        </div>
+        <div class="acciones">
+          <button class="btn" type="submit">Guardar propiedad</button>
+          <button class="btn sec" type="button" id="duplicar">Duplicar</button>
+          <button class="btn sec" type="button" id="borrar">Quitar</button>
+        </div>
+        <p class="copiado" id="msg" aria-live="polite"></p>
+      </form>
+
+      <div class="forma" style="margin-top:20px">
+        <h3>Archivo listo para publicar</h3>
+        <div class="acciones">
+          <button class="btn" type="button" id="descargar">Descargar archivo</button>
+          <button class="btn sec" type="button" id="copiar">Copiar</button>
+        </div>
+        <p class="copiado" id="msg2" aria-live="polite"></p>
+        <textarea class="salida" id="salida" readonly aria-label="Contenido de propiedades.js"></textarea>
+      </div>
+    </section>
+  </div>
+</div></main>
+
+<script src="js/propiedades.js"></script>
+<script src="js/ilustraciones.js"></script>
+<script>
+{
+const TIPOS = { casa: "Casa", departamento: "Departamento", sitio: "Sitio", parcela: "Parcela", local: "Local comercial", cabana: "Cabaña" };
+const CAMPOS = ["id","titulo","tipo","operacion","comuna","sector","precio","moneda","m2Terreno","m2Construidos","dormitorios","banos","estacionamientos","destacada","estado","fecha","descripcion","caracteristicas","fotos","mapa"];
+const NUM = ["precio","m2Terreno","m2Construidos","dormitorios","banos","estacionamientos"];
+const LISTAS = ["caracteristicas","fotos"];
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const hoy = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+
+$("#c-tipo").innerHTML = Object.entries(TIPOS).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
+
+let props;
+try { props = JSON.parse(localStorage.getItem("ap-borrador")); } catch (e) { props = null; }
+if (!Array.isArray(props)) props = JSON.parse(JSON.stringify(window.PROPIEDADES || []));
+let actual = 0;
+const guardar = () => { try { localStorage.setItem("ap-borrador", JSON.stringify(props)); } catch (e) {} };
+
+function vacia() {
+  return { id: "nueva-" + Date.now().toString(36), titulo: "", tipo: "casa", operacion: "venta", comuna: "Constitución", sector: "", precio: 0, moneda: "UF",
+    m2Terreno: 0, m2Construidos: 0, dormitorios: 0, banos: 0, estacionamientos: 0, destacada: false, estado: "disponible", fecha: hoy(),
+    descripcion: "", caracteristicas: [], fotos: [], mapa: "" };
+}
+
+function lista() {
+  $("#lista").innerHTML = props.map((p, i) => `
+    <div class="item${i === actual ? " activo" : ""}">
+      <div class="mini">${p.fotos && p.fotos[0] ? `<img src="${esc(p.fotos[0])}" alt="">` : window.ilustrar(p.tipo, 0)}</div>
+      <div><b>${esc(p.titulo || "Sin título")}</b><small>${esc(TIPOS[p.tipo] || p.tipo)} · ${esc(p.comuna)} · ${esc(p.estado)}</small></div>
+      <button class="btn sec" type="button" data-i="${i}">Editar</button>
+    </div>`).join("") || '<p class="aviso">No hay propiedades. Agregue la primera.</p>';
+  salida();
+}
+
+function cargar(i) {
+  actual = i; const p = props[i]; if (!p) return;
+  $("#forma-titulo").textContent = p.titulo ? "Editar: " + p.titulo : "Nueva propiedad";
+  CAMPOS.forEach(k => {
+    const el = $("#c-" + k); if (!el) return;
+    if (el.type === "checkbox") el.checked = !!p[k];
+    else if (LISTAS.includes(k)) el.value = (p[k] || []).join("\n");
+    else el.value = p[k] ?? "";
+  });
+  $("#msg").textContent = "";
+  lista();
+}
+
+function leer() {
+  const p = {};
+  CAMPOS.forEach(k => {
+    const el = $("#c-" + k);
+    if (el.type === "checkbox") p[k] = el.checked;
+    else if (LISTAS.includes(k)) p[k] = el.value.split("\n").map(s => s.trim()).filter(Boolean);
+    else if (NUM.includes(k)) p[k] = Number(el.value || 0);
+    else p[k] = el.value.trim();
+  });
+  return p;
+}
+
+function salida() {
+  const cuerpo = props.map(p => "  " + JSON.stringify(Object.fromEntries(CAMPOS.map(k => [k, p[k]])), null, 2).replace(/\n/g, "\n  ")).join(",\n");
+  $("#salida").value = "/* Generado con admin.html */\nwindow.PROPIEDADES = [\n" + cuerpo + "\n];\n";
+}
+
+$("#lista").addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (b) cargar(Number(b.dataset.i)); });
+$("#nueva").onclick = () => { props.unshift(vacia()); guardar(); cargar(0); $("#c-titulo").focus(); };
+$("#duplicar").onclick = () => { const p = { ...leer(), id: leer().id + "-copia", titulo: leer().titulo + " (copia)" }; props.splice(actual + 1, 0, p); guardar(); cargar(actual + 1); };
+$("#borrar").onclick = () => {
+  const b = $("#borrar");
+  if (b.dataset.ok !== "1") { b.dataset.ok = "1"; b.textContent = "Toque otra vez para quitar"; setTimeout(() => { b.dataset.ok = ""; b.textContent = "Quitar"; }, 3000); return; }
+  b.dataset.ok = ""; b.textContent = "Quitar";
+  props.splice(actual, 1); guardar(); cargar(Math.max(0, actual - 1)); if (!props.length) lista();
+};
+$("#forma").addEventListener("submit", e => {
+  e.preventDefault();
+  const p = leer();
+  if (props.some((x, i) => i !== actual && x.id === p.id)) { $("#msg").textContent = "Ese código ya lo usa otra propiedad."; return; }
+  props[actual] = p; guardar(); lista();
+  $("#forma-titulo").textContent = "Editar: " + p.titulo;
+  $("#msg").textContent = "Guardada. Recuerde descargar el archivo para publicarla.";
+});
+$("#restaurar").onclick = () => { props = JSON.parse(JSON.stringify(window.PROPIEDADES || [])); try { localStorage.removeItem("ap-borrador"); } catch (e) {} cargar(0); };
+$("#copiar").onclick = async () => {
+  try { await navigator.clipboard.writeText($("#salida").value); $("#msg2").textContent = "Copiado"; }
+  catch (e) { $("#salida").select(); $("#msg2").textContent = "Seleccione el texto y cópielo a mano"; }
+};
+$("#descargar").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([$("#salida").value], { type: "text/javascript" }));
+  a.download = "propiedades.js"; document.body.appendChild(a); a.click(); a.remove();
+  $("#msg2").textContent = "Si no se descargó, use Copiar.";
+};
+
+cargar(0);
+}
+</script>
+</body>
+</html>
